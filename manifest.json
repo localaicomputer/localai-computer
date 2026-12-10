@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "localai-computer",
+  "display_name": "localai.computer",
+  "version": "0.1.0",
+  "description": "Can your GPU or Mac run that local AI model? Verdicts, memory per quantization and speeds.",
+  "long_description": "Ask whether a GPU, a Mac or a memory size can run a local AI model. Answers come from localai.computer's open data (CC BY 4.0): fit verdict, memory per quantization, measured or estimated speed for text models, and memory verdicts for image, video, speech and OCR models. No key, no telemetry; the only network calls are GETs to https://localai.computer/data/v1/.",
+  "author": { "name": "localai.computer", "url": "https://localai.computer" },
+  "homepage": "https://localai.computer",
+  "repository": { "type": "git", "url": "https://github.com/localaicomputer/localai-computer" },
+  "license": "MIT",
+  "keywords": ["local-ai", "llm", "vram", "gpu", "ollama", "gguf"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/src/cli.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/dist/src/cli.js", "mcp"] }
+  },
+  "tools": [
+    { "name": "can_run", "description": "Check whether a GPU, Mac chip or memory size can run a model" },
+    { "name": "recommend_hardware", "description": "Smallest hardware in the data that runs a model" },
+    { "name": "list_models_for_hardware", "description": "Models a GPU, Mac chip or memory size can run" },
+    { "name": "compare_hardware", "description": "Compare two GPUs or chips on the models both run" }
+  ],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=18.17" } }
+}
