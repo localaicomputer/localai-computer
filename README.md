@@ -7,14 +7,14 @@ No dependencies beyond Node for the terminal command. No telemetry. The only net
 ## Terminal
 
 ```bash
-npx localai-computer                 # detect this machine, list what it runs
-npx localai-computer check qwen3 32b # one model
-npx localai-computer --gpu "RTX 4090"
-npx localai-computer --vram 16       # no GPU name? fit by memory size
-npx localai-computer --json
+npx github:localaicomputer/localai-computer                 # detect this machine, list what it runs
+npx github:localaicomputer/localai-computer check qwen3 32b # one model
+npx github:localaicomputer/localai-computer --gpu "RTX 4090"
+npx github:localaicomputer/localai-computer --vram 16       # no GPU name? fit by memory size
+npx github:localaicomputer/localai-computer --json
 ```
 
-Straight from this repository, without the npm registry: `npx github:localaicomputer/localai-computer check qwen3 32b`.
+The command runs straight from this repository (it builds on first use, which takes a few seconds). To keep it around: `npm install -g github:localaicomputer/localai-computer`, then `localai-computer`.
 
 Detection: macOS `system_profiler` (Apple silicon uses total unified memory); `nvidia-smi` on Linux and Windows, then `lspci`, then PowerShell CIM / `wmic`. A name only matches when it is a confident whole-name match ("RTX 4090 Laptop GPU" is not an "RTX 4090"). Otherwise it says so and judges by memory size only, without speeds. It never guesses a card.
 
@@ -31,19 +31,19 @@ Tools: `can_run`, `recommend_hardware`, `list_models_for_hardware`, `compare_har
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
-{ "mcpServers": { "localai": { "command": "npx", "args": ["-y", "localai-computer", "mcp"] } } }
+{ "mcpServers": { "localai": { "command": "npx", "args": ["-y", "github:localaicomputer/localai-computer", "mcp"] } } }
 ```
 
 Claude Code:
 
 ```bash
-claude mcp add localai -- npx -y localai-computer mcp
+claude mcp add localai -- npx -y github:localaicomputer/localai-computer mcp
 ```
 
 Cursor (`~/.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "localai": { "command": "npx", "args": ["-y", "localai-computer", "mcp"] } } }
+{ "mcpServers": { "localai": { "command": "npx", "args": ["-y", "github:localaicomputer/localai-computer", "mcp"] } } }
 ```
 
 ## Development
