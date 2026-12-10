@@ -1,0 +1,52 @@
+{
+  "name": "localai-computer",
+  "version": "0.1.0",
+  "description": "Can your machine run that local AI model? Terminal check and MCP server backed by localai.computer's open data.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://localai.computer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/localaicomputer/localai-computer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/localaicomputer/localai-computer/issues"
+  },
+  "keywords": [
+    "local-ai",
+    "llm",
+    "vram",
+    "gpu",
+    "mcp",
+    "mcp-server",
+    "ollama",
+    "gguf"
+  ],
+  "bin": {
+    "localai-computer": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "serve": "node scripts/serve-fixtures.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "mcpName": "io.github.localaicomputer/localai-computer"
+}

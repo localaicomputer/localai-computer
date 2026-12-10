@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.localaicomputer/localai-computer",
+  "description": "Can your GPU or Mac run that local AI model? Verdicts, memory per quantization and speeds.",
+  "repository": {
+    "url": "https://github.com/localaicomputer/localai-computer",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "localai-computer",
+      "version": "0.1.0",
+      "runtimeArguments": [],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
