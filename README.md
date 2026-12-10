@@ -14,6 +14,8 @@ npx localai-computer --vram 16       # no GPU name? fit by memory size
 npx localai-computer --json
 ```
 
+Straight from this repository, without the npm registry: `npx github:localaicomputer/localai-computer check qwen3 32b`.
+
 Detection: macOS `system_profiler` (Apple silicon uses total unified memory); `nvidia-smi` on Linux and Windows, then `lspci`, then PowerShell CIM / `wmic`. A name only matches when it is a confident whole-name match ("RTX 4090 Laptop GPU" is not an "RTX 4090"). Otherwise it says so and judges by memory size only, without speeds. It never guesses a card.
 
 Image, video, speech and OCR models (for example `check "deepseek ocr 2"` or `check "flux 1 dev"`) are answered from memory only: the verdict (fits, runs with offloading, runs by streaming weights, below the published minimum, does not fit), the weights variant and the memory needed (weights plus 2 GB of working room). There is no speed or price for them.
