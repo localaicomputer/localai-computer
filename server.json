@@ -6,12 +6,12 @@
     "url": "https://github.com/localaicomputer/localai-computer",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/localaicomputer/localai-computer/releases/download/v0.1.0/localai-computer.mcpb",
-      "fileSha256": "181c7b03038ee2b8dd4ba1c7f70af2ae70fd11978a044658355d7879c01e7f98",
+      "identifier": "https://github.com/localaicomputer/localai-computer/releases/download/v0.1.1/localai-computer.mcpb",
+      "fileSha256": "f438bd1dfcb182eebe55fe8988b62373ccee72df973488861eb4ea6d1ff96a34",
       "transport": {
         "type": "stdio"
       }
