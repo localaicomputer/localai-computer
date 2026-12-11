@@ -49,6 +49,7 @@ export interface RunView {
   verdict_detail?: MediaVerdictDetail;
   basis?: "official" | "computed";
   official_vram_gb?: number;
+  official_vram_comparator?: ">";
   variant?: string;
 }
 
@@ -165,7 +166,7 @@ function toView(run: Run, p: MachineProfile): RunView {
     // A media run is a card's memory verdict, never judged against installed memory and never given a speed.
     // An unrecognised kind or verdict_detail becomes "unknown" rather than being shown as a text-model run.
     const detail = kind ? mediaDetail(run.verdict_detail) : "unknown";
-    return { ...base, verdict: detail === "unknown" ? "unknown" : base.verdict, speed: null, kind: kind ?? "image", verdict_detail: detail, basis: mediaBasis(run.basis), official_vram_gb: typeof run.official_vram_gb === "number" ? run.official_vram_gb : undefined, variant: typeof run.variant === "string" ? run.variant : undefined };
+    return { ...base, verdict: detail === "unknown" ? "unknown" : base.verdict, speed: null, kind: kind ?? "image", verdict_detail: detail, basis: mediaBasis(run.basis), official_vram_gb: typeof run.official_vram_gb === "number" ? run.official_vram_gb : undefined, official_vram_comparator: typeof run.official_vram_gb === "number" && run.official_vram_comparator === ">" ? ">" : undefined, variant: typeof run.variant === "string" ? run.variant : undefined };
   }
   if (p.basis === "memory-only") return { ...base, speed: null };
   if (p.basis === "unified-memory") {
@@ -257,6 +258,7 @@ export interface ModelCheck {
     variant: string | null;
     basis: "official" | "computed" | null;
     official_vram_gb: number | null;
+    official_vram_comparator: ">" | null;
     /** Smallest card size (GB) that fits it in VRAM / runs it with offloading, from the model file. */
     min_memory_gb: { fits: number | null; runs: number | null };
   };
@@ -291,6 +293,7 @@ export async function checkModel(client: ApiClient, p: MachineProfile, sm: Searc
       variant: run?.variant ?? null,
       basis: run?.basis ?? null,
       official_vram_gb: run?.official_vram_gb ?? null,
+      official_vram_comparator: run?.official_vram_gb != null ? run.official_vram_comparator ?? null : null,
       min_memory_gb: { fits: model.min_memory_gb?.fits ?? null, runs: model.min_memory_gb?.runs ?? null },
     };
     if (!run) note = `We have no verdict for ${p.label}: its usable GPU memory is not a fixed figure.`;

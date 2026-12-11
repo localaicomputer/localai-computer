@@ -57,6 +57,8 @@ export interface Run {
   /** "official": the publisher's own VRAM figure decided it; "computed": weights plus working room. */
   basis?: "official" | "computed";
   official_vram_gb?: number;
+  /** ">" when the publisher says "more than official_vram_gb GB"; absent for a plain figure (API 1.1.2). */
+  official_vram_comparator?: ">";
   /** The weights variant the verdict is about. */
   variant?: string;
 }

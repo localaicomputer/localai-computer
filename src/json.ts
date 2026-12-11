@@ -25,7 +25,7 @@ export function modelCheckJson(c: ModelCheck, surface: Surface) {
     machine: { label: c.profile.label, basis: c.profile.basis, hardware: c.profile.hardware?.slug ?? null, memory_gb: c.profile.memory_gb, notes: c.profile.notes },
     model: { slug: c.model.slug, name: c.model.name, params_b: c.model.params_b },
     verdict: c.verdict,
-    ...(c.media ? { kind: c.media.kind, verdict_detail: c.media.verdict_detail, variant: c.media.variant, basis: c.media.basis, official_vram_gb: c.media.official_vram_gb, min_memory_gb: c.media.min_memory_gb } : {}),
+    ...(c.media ? { kind: c.media.kind, verdict_detail: c.media.verdict_detail, variant: c.media.variant, basis: c.media.basis, official_vram_gb: c.media.official_vram_gb, official_vram_comparator: c.media.official_vram_comparator ?? undefined, min_memory_gb: c.media.min_memory_gb } : {}),
     quant: c.quant,
     memory_needed_gb: c.memory_needed_gb,
     speed: c.speed ? { kind: c.speed.kind, tokens_per_s: c.speed.tokens_per_s } : null,

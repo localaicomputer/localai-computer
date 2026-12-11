@@ -216,6 +216,25 @@ test("media model: an image model on an 8 GB card says streaming, not fits; word
   });
 });
 
+test("media model: a publisher's \"more than 16GB\" is printed as \"more than 16 GB\", in text and JSON (HiDream-I1 Full)", async () => {
+  const { out } = await runCli(["check", "hidream i1 full", "--gpu", "RTX 3060 12GB"]);
+  assert.match(out, /HiDream-I1 Full \(image generation\)/);
+  assert.match(out, /the publisher states more than 16 GB of VRAM/);
+  assert.doesNotMatch(out, /states 16 GB/);
+  const json = JSON.parse((await runCli(["check", "hidream i1 full", "--gpu", "RTX 3060 12GB", "--json"])).out);
+  assert.equal(json.official_vram_gb, 16);
+  assert.equal(json.official_vram_comparator, ">");
+});
+
+test("media model: the note under an offload or stream answer names the largest component; a fit keeps the weights sentence", async () => {
+  const stream = await runCli(["check", "flux 1 dev", "--gpu", "RTX 4060 Ti 8GB"]);
+  assert.match(stream.out, /Runs by streaming weights/);
+  assert.match(stream.out, /the memory is the largest component plus 2 GB of working room/);
+  assert.doesNotMatch(stream.out, /the memory is the model weights plus 2 GB/);
+  const fit = await runCli(["check", "deepseek ocr 2", "--gpu", "RTX 3060 12GB"]);
+  assert.match(fit.out, /the memory is the model weights plus 2 GB of working room/);
+});
+
 test("media model on a unified-memory machine: no verdict is claimed; the model's own minimum is given", async () => {
   const { out } = await runCli(["check", "deepseek ocr 2", "--gpu", "Apple M4 Pro", "--vram", "24"]);
   assert.match(out, /DeepSeek-OCR-2 .*: No verdict/);

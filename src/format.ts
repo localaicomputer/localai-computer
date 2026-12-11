@@ -30,8 +30,10 @@ export const MEDIA_KIND_TEXT: Record<MediaKind, string> = {
 };
 
 /** What a media figure is and leaves out, in the API's words (the model file's `note` carries the longer version). */
-export function mediaFootnote(kind: MediaKind): string {
-  return `Memory only: unless the publisher states its own figure, the memory is the model weights plus 2 GB of working room (our assumption, not a measurement). We have no speed figure for this model.${kind === "vision-language" ? " Image resolution, page size and batch size add memory on top." : kind === "video" || kind === "image" || kind === "image-edit" ? " Resolution, frame count and batch size raise it." : ""}`;
+export function mediaFootnote(kind: MediaKind, detail?: MediaVerdictDetail): string {
+  // The API's own note: the weights plus 2 GB for a fit, the largest single component plus 2 GB for offload and stream.
+  const basis = detail === "offload" || detail === "stream" ? "the largest component" : "the model weights";
+  return `Memory only: unless the publisher states its own figure, the memory is ${basis} plus 2 GB of working room (our assumption, not a measurement). We have no speed figure for this model.${kind === "vision-language" ? " Image resolution, page size and batch size add memory on top." : kind === "video" || kind === "image" || kind === "image-edit" ? " Resolution, frame count and batch size raise it." : ""}`;
 }
 
 const gb = (n: number | null | undefined) => (n == null ? "no figure" : `${n} GB`);
@@ -127,13 +129,13 @@ function formatMediaCheck(c: ModelCheck, surface: Surface, lines: string[]): str
   lines.push("", `${c.model.name} (${MEDIA_KIND_TEXT[m.kind]}): ${MEDIA_VERDICT_TEXT[m.verdict_detail]}`);
   if (m.verdict_detail !== "unknown") {
     const official = m.basis === "official" && m.official_vram_gb != null;
-    const via = [m.variant, official ? `the publisher states ${gb(m.official_vram_gb!)} of VRAM` : c.memory_needed_gb != null ? `${gb(c.memory_needed_gb)} needed` : null].filter(Boolean).join(", ");
+    const via = [m.variant, official ? `the publisher states ${m.official_vram_comparator === ">" ? "more than " : ""}${gb(m.official_vram_gb!)} of VRAM` : c.memory_needed_gb != null ? `${gb(c.memory_needed_gb)} needed` : null].filter(Boolean).join(", ");
     if (via) lines.push(`  ${via}`);
     if (official) lines.push("  The verdict follows the publisher's figure.");
   } else if (c.note) {
     lines.push(`  ${c.note}`);
   }
-  lines.push(`  ${mediaFootnote(m.kind)}`);
+  lines.push(`  ${mediaFootnote(m.kind, m.verdict_detail)}`);
   const { fits, runs } = m.min_memory_gb;
   if (fits != null || runs != null) {
     const parts = [];
