@@ -34,7 +34,7 @@ export function mediaFootnote(kind: MediaKind): string {
   return `Memory only: unless the publisher states its own figure, the memory is the model weights plus 2 GB of working room (our assumption, not a measurement). We have no speed figure for this model.${kind === "vision-language" ? " Image resolution, page size and batch size add memory on top." : kind === "video" || kind === "image" || kind === "image-edit" ? " Resolution, frame count and batch size raise it." : ""}`;
 }
 
-const gb = (n: number) => `${n} GB`;
+const gb = (n: number | null | undefined) => (n == null ? "no figure" : `${n} GB`);
 const pad = (s: string, n: number) => (s.length >= n ? s : s + " ".repeat(n - s.length));
 
 function runLine(r: RunView, w: number): string {
@@ -70,7 +70,7 @@ export function formatCheck(r: CheckResult, surface: Surface, limit = 8): string
     const n = (v: string) => r.media.filter((x) => x.verdict === v).length;
     lines.push("", `Image, video, speech and OCR models (memory only, no speed): ${n("fits")} fit, ${n("tight")} with offloading or streaming, ${n("no")} do not fit`);
     for (const m of shown) {
-      lines.push("  " + `${pad(m.model_name, w)} ${pad(MEDIA_VERDICT_TEXT[m.verdict_detail ?? "unknown"], 28)} ${gb(m.memory_needed_gb)}${m.variant ? ` (${m.variant})` : ""}`.trimEnd());
+      lines.push("  " + `${pad(m.model_name, w)} ${pad(MEDIA_VERDICT_TEXT[m.verdict_detail ?? "unknown"], 28)} ${m.memory_needed_gb != null ? gb(m.memory_needed_gb) : ""}${m.variant ? ` (${m.variant})` : ""}`.trimEnd());
     }
     if (r.media.length > shown.length) lines.push(`  ... and ${r.media.length - shown.length} more; ask about one by name for its page`);
   }
@@ -129,7 +129,7 @@ function formatMediaCheck(c: ModelCheck, surface: Surface, lines: string[]): str
     const official = m.basis === "official" && m.official_vram_gb != null;
     const via = [m.variant, official ? `the publisher states ${gb(m.official_vram_gb!)} of VRAM` : c.memory_needed_gb != null ? `${gb(c.memory_needed_gb)} needed` : null].filter(Boolean).join(", ");
     if (via) lines.push(`  ${via}`);
-    if (official && c.memory_needed_gb != null) lines.push(`  The verdict follows the publisher's figure; weights plus working room alone would be ${gb(c.memory_needed_gb)}.`);
+    if (official) lines.push("  The verdict follows the publisher's figure.");
   } else if (c.note) {
     lines.push(`  ${c.note}`);
   }

@@ -36,7 +36,7 @@ export interface RunView {
   verdict: Verdict;
   /** Null when the API omits it (no runs, and shared-memory runs are Q4 figures stated by min_memory_gb). */
   quant: string | null;
-  memory_needed_gb: number;
+  memory_needed_gb: number | null;
   speed: Speed | null;
   page_url: string | null;
   popularity_rank?: number;
@@ -203,7 +203,7 @@ export async function viewsFor(client: ApiClient, p: MachineProfile): Promise<{ 
 }
 
 const byPopularity = (a: RunView, b: RunView) =>
-  (a.popularity_rank ?? 1e9) - (b.popularity_rank ?? 1e9) || b.memory_needed_gb - a.memory_needed_gb;
+  (a.popularity_rank ?? 1e9) - (b.popularity_rank ?? 1e9) || (b.memory_needed_gb ?? 0) - (a.memory_needed_gb ?? 0);
 
 const VERDICT_ORDER: Record<string, number> = { fits: 0, tight: 1, no: 2, unknown: 3 };
 const byMediaOrder = (a: RunView, b: RunView) =>
@@ -226,7 +226,7 @@ export async function checkMachine(client: ApiClient, p: MachineProfile, opts: {
   const media = allRuns.filter((r) => r.kind && r.verdict !== "unknown").sort(byMediaOrder);
   const fits = runs.filter((r) => r.verdict === "fits").sort(byPopularity);
   const tight = runs.filter((r) => r.verdict === "tight").sort(byPopularity);
-  const no = runs.filter((r) => r.verdict === "no").sort((a, b) => a.memory_needed_gb - b.memory_needed_gb);
+  const no = runs.filter((r) => r.verdict === "no").sort((a, b) => (a.memory_needed_gb ?? 0) - (b.memory_needed_gb ?? 0));
   const unknown = runs.filter((r) => r.verdict === "unknown");
   const upgrades: CheckResult["upgrades"] = [];
   for (const r of no.slice(0, opts.upgradeCount ?? 3)) {
@@ -339,5 +339,5 @@ export async function compareHardware(client: ApiClient, search: SearchIndex, aI
 
 /** Largest model (by memory) that runs on this machine; used in summaries. */
 export function largestThatFits(views: RunView[]): RunView | null {
-  return [...views].filter((r) => r.verdict === "fits").sort((a, b) => b.memory_needed_gb - a.memory_needed_gb)[0] ?? null;
+  return [...views].filter((r) => r.verdict === "fits").sort((a, b) => (b.memory_needed_gb ?? 0) - (a.memory_needed_gb ?? 0))[0] ?? null;
 }

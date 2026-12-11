@@ -43,7 +43,8 @@ export interface Run {
   verdict: Verdict;
   /** Omitted on `no` runs and on apple / shared-memory runs. */
   best_quant?: string;
-  memory_needed_gb: number;
+  /** Media runs: null when no honest figure exists (see docs/agent-api.md). Text runs always carry one. */
+  memory_needed_gb: number | null;
   speed?: Speed | null;
   page_url: string;
   /** extension: 1 = most downloaded. Used to order "popular models". */

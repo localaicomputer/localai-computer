@@ -1,6 +1,6 @@
 {
   "name": "localai-computer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Can your machine run that local AI model? Terminal check and MCP server backed by localai.computer's open data.",
   "type": "module",
   "license": "MIT",

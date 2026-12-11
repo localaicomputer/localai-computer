@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "localai-computer",
   "display_name": "localai.computer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Can your GPU or Mac run that local AI model? Verdicts, memory per quantization and speeds.",
   "long_description": "Ask whether a GPU, a Mac or a memory size can run a local AI model. Answers come from localai.computer's open data (CC BY 4.0): fit verdict, memory per quantization, measured or estimated speed for text models, and memory verdicts for image, video, speech and OCR models. No key, no telemetry; the only network calls are GETs to https://localai.computer/data/v1/.",
   "author": { "name": "localai.computer", "url": "https://localai.computer" },
