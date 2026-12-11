@@ -90,6 +90,44 @@ export type ModelMatch =
   | { status: "ambiguous"; candidates: SearchModel[] }
   | { status: "none"; suggestions: SearchModel[] };
 
+/**
+ * How many words of `key` the query accounts for, or -1 when a query word is left over.
+ * A word matches itself, and a run of up to three neighbouring words matches the same
+ * letters written as one ("hunyuan video" for "hunyuanvideo", "deepseekocr" for "deepseek ocr").
+ */
+function coveredWords(qTokens: string[], key: string[]): number {
+  const used = new Set<number>();
+  let i = 0;
+  while (i < qTokens.length) {
+    const direct = key.indexOf(qTokens[i]);
+    if (direct >= 0) {
+      used.add(direct);
+      i += 1;
+      continue;
+    }
+    let advanced = 0;
+    for (let n = 2; n <= 3 && i + n <= qTokens.length && !advanced; n++) {
+      const at = key.indexOf(qTokens.slice(i, i + n).join(""));
+      if (at >= 0) {
+        used.add(at);
+        advanced = n;
+      }
+    }
+    for (let n = 2; n <= 3 && !advanced; n++) {
+      for (let s = 0; s + n <= key.length; s++) {
+        if (key.slice(s, s + n).join("") === qTokens[i]) {
+          for (let x = s; x < s + n; x++) used.add(x);
+          advanced = 1;
+          break;
+        }
+      }
+    }
+    if (!advanced) return -1;
+    i += advanced;
+  }
+  return used.size;
+}
+
 /** Exact alias first; then "every query word appears", preferring the model with the fewest extra words. Ties are returned as ambiguous. */
 export function matchModel(query: string, models: SearchModel[]): ModelMatch {
   const q = normalizeModel(query);
@@ -105,7 +143,8 @@ export function matchModel(query: string, models: SearchModel[]): ModelMatch {
       let best = Infinity;
       for (const k of keys) {
         const t = k.split(" ");
-        if (qTokens.every((w) => t.includes(w))) best = Math.min(best, t.length - qTokens.length);
+        const used = coveredWords(qTokens, t);
+        if (used >= 0) best = Math.min(best, t.length - used);
       }
       return { m, extra: best };
     })

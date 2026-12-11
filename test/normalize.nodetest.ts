@@ -44,6 +44,18 @@ test("models: exact alias, then fewest extra words, ties are ambiguous", () => {
   assert.equal(matchModel("not a model", search.models).status, "none");
 });
 
+test("models: words written apart or together still find the model", () => {
+  const a = matchModel("hunyuan video", search.models);
+  assert.ok(a.status === "match" && a.model.slug === "tencent-hunyuanvideo");
+  const b = matchModel("hunyuan video 1.5", search.models);
+  assert.ok(b.status === "match" && b.model.slug === "tencent-hunyuanvideo-1-5");
+  const c = matchModel("hunyuan ocr", search.models);
+  assert.ok(c.status === "match" && c.model.slug === "tencent-hunyuanocr");
+  const d = matchModel("deepseekocr 2", search.models);
+  assert.ok(d.status === "match" && d.model.slug === "deepseek-ai-deepseek-ocr-2");
+  assert.equal(matchModel("hunyuan audio", search.models).status, "none");
+});
+
 test("withUtm tags once and keeps existing query", () => {
   assert.equal(withUtm("https://localai.computer/gpus/rtx-4090", "mcp"), "https://localai.computer/gpus/rtx-4090?utm_source=mcp");
   assert.equal(withUtm("https://localai.computer/x?utm_source=hf", "cli"), "https://localai.computer/x?utm_source=hf");
