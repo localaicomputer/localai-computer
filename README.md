@@ -46,6 +46,12 @@ Cursor (`~/.cursor/mcp.json`):
 { "mcpServers": { "localai": { "command": "npx", "args": ["-y", "github:localaicomputer/localai-computer", "mcp"] } } }
 ```
 
+### Try it before installing
+
+[![localai-computer MCP server](https://glama.ai/mcp/servers/localaicomputer/localai-computer/badges/score.svg)](https://glama.ai/mcp/servers/localaicomputer/localai-computer)
+
+The [Glama listing](https://glama.ai/mcp/servers/localaicomputer/localai-computer) shows the server's tools and its quality score, and lets you test it online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Development
 
 ```bash
