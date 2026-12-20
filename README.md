@@ -2,6 +2,10 @@
 
 Can your machine run that local AI model? One command checks your GPU or Mac against [localai.computer](https://localai.computer)'s open data (CC BY 4.0). The same package is an MCP server, so Claude, Cursor and other agents can ask too.
 
+[![Will it run?](https://localai.computer/will-it-run.svg)](https://huggingface.co/spaces/localai4/llm-vram-calculator)
+
+[Try the calculator in your browser](https://huggingface.co/spaces/localai4/llm-vram-calculator) or [compare hardware by model](https://localai.computer/models?utm_source=github&utm_medium=readme&utm_campaign=will-it-run).
+
 No dependencies beyond Node for the terminal command. No telemetry. The only network calls are `GET`s to `https://localai.computer/data/v1/` (override with `LOCALAI_BASE_URL`). Answers are cached on disk for 6 hours (`--no-cache` skips it). Output has no colour codes, so `NO_COLOR` is always respected.
 
 ## Terminal
